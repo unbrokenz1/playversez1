@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLAYVERSE</title>
+<style>
+:root{--bg:#0c1020;--panel:#171d34;--panel2:#202947;--text:#f5f7ff;--muted:#aeb8d3;--purple:#875cff;--blue:#35a8ff}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 15% 0%,#282052 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,5vw,64px);border-bottom:1px solid #ffffff18}
+.logo{font-size:1.45rem;font-weight:900;letter-spacing:2px}.logo span{color:#a88aff}
+.pill{border:1px solid #ffffff24;background:#ffffff0c;color:var(--muted);padding:8px 12px;border-radius:99px;font-size:.8rem}
+main{max-width:1120px;margin:auto;padding:42px 22px 70px}
+.hero{text-align:center;margin:20px auto 34px}.eyebrow{color:#b9a5ff;text-transform:uppercase;letter-spacing:3px;font-size:.75rem;font-weight:800}
+h1{font-size:clamp(2.5rem,7vw,4.8rem);margin:10px 0;background:linear-gradient(90deg,#fff,#b9a0ff,#7ecaff);color:transparent;background-clip:text}
+.hero p{color:var(--muted);margin:0 0 25px}
+.search-wrap{max-width:650px;margin:auto;position:relative}
+input{width:100%;padding:17px 20px 17px 50px;border-radius:15px;border:1px solid #ffffff25;background:#171d34;color:white;font-size:1rem;outline:none}
+input:focus{border-color:#9c7aff;box-shadow:0 0 0 3px #875cff30}.search-icon{position:absolute;left:18px;top:14px;font-size:1.2rem}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:34px 0 18px}
+h2{font-size:1.25rem;margin:0}.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{background:#171d34;color:var(--muted);border:1px solid #ffffff20;padding:8px 13px;border-radius:99px;cursor:pointer}
+.filter.active{background:#875cff;color:white;border-color:#875cff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:16px}
+.card{background:linear-gradient(145deg,#1b2340,#141a2e);border:1px solid #ffffff16;border-radius:18px;padding:18px;display:flex;flex-direction:column;min-height:220px;transition:.18s}
+.card:hover{transform:translateY(-3px);border-color:#9b7cff80}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start}
+.game-icon{width:56px;height:56px;border-radius:15px;background:#ffffff12;display:grid;place-items:center;font-size:1.9rem}
+.favorite{background:transparent;border:0;color:#aeb8d3;font-size:1.4rem;cursor:pointer}.favorite.on{color:#ffd45f}
+.card h3{margin:17px 0 5px;font-size:1.1rem}.card p{margin:0 0 18px;color:var(--muted);font-size:.88rem;line-height:1.45;flex:1}
+.actions{display:flex;gap:8px}.launch,.details{border:0;border-radius:10px;padding:10px 13px;font-weight:750;cursor:pointer}
+.launch{background:linear-gradient(90deg,var(--purple),#5c8cff);color:white;flex:1}.details{background:#ffffff12;color:#e8ebff}
+.note{color:#8994b2;font-size:.78rem;line-height:1.5;margin-top:28px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:38px;background:#171d34;border-radius:16px}
+footer{text-align:center;color:#7783a3;font-size:.8rem;padding:24px;border-top:1px solid #ffffff12}
+</style>
+</head>
+<body>
+<header><div class="logo">PLAY<span>VERSE</span></div><div class="pill">GAME LAUNCHER · DEMO</div></header>
+<main>
+<section class="hero">
+<div class="eyebrow">One place. Many worlds.</div>
+<h1>Find your next game.</h1>
+<p>Search the library, save favorites, and jump into a game.</p>
+<div class="search-wrap"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="Search games..." aria-label="Search games"></div>
+</section>
+<div class="toolbar"><h2 id="sectionTitle">Explore games</h2><div class="filters">
+<button class="filter active" data-filter="all">All</button><button class="filter" data-filter="favorites">★ Favorites</button><button class="filter" data-filter="browser">Browser</button><button class="filter" data-filter="platform">Platforms</button>
+</div></div>
+<section class="grid" id="games"></section>
+<p class="note">PLAYVERSE is an independent launcher concept, not affiliated with the games shown. Launch buttons open official game or service websites in a new tab. Some games may require an account, an installed app, or permission from your school network. PLAYVERSE does not bypass network restrictions.</p>
+</main>
+<footer>PLAYVERSE · Version 1.0 · Built for discovering games</footer>
+<script>
+const library=[
+{name:"Roblox",icon:"🎮",category:"platform",desc:"Explore millions of player-created experiences.",url:"https://www.roblox.com/"},
+{name:"Minecraft",icon:"⛏️",category:"platform",desc:"Build, explore, and create your own worlds.",url:"https://www.minecraft.net/"},
+{name:"Fortnite",icon:"🏆",category:"platform",desc:"Explore Fortnite and its creative experiences.",url:"https://www.fortnite.com/"},
+{name:"Rocket League",icon:"🚗",category:"platform",desc:"Fast-paced car soccer action.",url:"https://www.rocketleague.com/"},
+{name:"Chess",icon:"♟️",category:"browser",desc:"Play chess and practice your strategy.",url:"https://www.chess.com/"},
+{name:"Coolmath Games",icon:"🧩",category:"browser",desc:"Puzzles, logic games, and brain challenges.",url:"https://www.coolmathgames.com/"},
+{name:"2048",icon:"🔢",category:"browser",desc:"Combine matching tiles to reach 2048.",url:"https://play2048.co/"},
+{name:"Scratch",icon:"🐱",category:"browser",desc:"Create and play games made by the community.",url:"https://scratch.mit.edu/"},
+{name:"GeoGuessr",icon:"🌍",category:"browser",desc:"Explore places around the world with geography games.",url:"https://www.geoguessr.com/"}
+];
+const favorites=new Set();
+const grid=document.getElementById("games"),search=document.getElementById("search");
+let activeFilter="all";
+function render(){
+ const q=search.value.trim().toLowerCase();
+ const shown=library.filter(g=>(activeFilter==="all"|| (activeFilter==="favorites"?favorites.has(g.name):g.category===activeFilter))&&(g.name+" "+g.desc).toLowerCase().includes(q));
+ document.getElementById("sectionTitle").textContent=activeFilter==="favorites"?"Your favorites":activeFilter==="all"?"Explore games":activeFilter==="browser"?"Browser games":"Game platforms";
+ grid.innerHTML="";
+ if(!shown.length){grid.innerHTML='<div class="empty">No games found. Try another search.</div>';return;}
+ shown.forEach(g=>{
+  const card=document.createElement("article");card.className="card";
+  const top=document.createElement("div");top.className="card-top";
+  const icon=document.createElement("div");icon.className="game-icon";icon.textContent=g.icon;
+  const fav=document.createElement("button");fav.className="favorite"+(favorites.has(g.name)?" on":"");fav.textContent=favorites.has(g.name)?"★":"☆";fav.title="Toggle favorite";fav.setAttribute("aria-label","Favorite "+g.name);
+  fav.addEventListener("click",()=>{favorites.has(g.name)?favorites.delete(g.name):favorites.add(g.name);render();});
+  top.append(icon,fav);
+  const title=document.createElement("h3");title.textContent=g.name;
+  const desc=document.createElement("p");desc.textContent=g.desc;
+  const actions=document.createElement("div");actions.className="actions";
+  const launch=document.createElement("button");launch.className="launch";launch.textContent="Launch ↗";launch.addEventListener("click",()=>window.open(g.url,"_blank","noopener,noreferrer"));
+  const details=document.createElement("button");details.className="details";details.textContent="Info";details.addEventListener("click",()=>alert(g.name+"\\n"+g.desc+"\\n\\nOfficial site: "+g.url));
+  actions.append(launch,details);card.append(top,title,desc,actions);grid.append(card);
+ });
+}
+search.addEventListener("input",render);
+document.querySelectorAll(".filter").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));btn.classList.add("active");activeFilter=btn.dataset.filter;render();}));
+render();
+</script>
+</body>
+</html>
